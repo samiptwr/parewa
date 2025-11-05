@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" href="/imgs/logo.svg">
+   <link rel="stylesheet" href="/css/login.css">
+   <script src="/js/script.js" defer></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <title>Parewa - Edit Profile</title>
+</head>
+<body>
+   <div class="header">
+      <div class="logo">
+         <img src="/imgs/logo.svg">
+         <p>Parewa</p>
+      </div>
+   </div>
+   <% if (message) { %>
+      <div class="session-message-appear <%= message.type %>">
+         <p><%= message.message %></p>
+         <div class="cancel-icon">
+            <i class="fa-solid fa-xmark" onclick="cancelSessionMessage(this)"></i>
+         </div>
+      </div>
+   <% } %>
+   <div class="container">
+      <div class="login-box">
+         <h2>Edit Profile</h2>
+         <form action="/edit/<%= user._id %>" method="post" enctype="multipart/form-data">
+            <div class="profile-pic edit-pic-container">
+               <img src="<%= user.profilePic %>" id="profile-pic" class="edit-pic">
+               <label for="profile-picture" class="edit-icon"><i class="fa-solid fa-pen-to-square"></i></label>
+               <input type="file" name="profilepicture" id="profile-picture" accept="image/*">
+            </div>
+            <div class="full-name">
+               <label for="full-name">Full Name: </label>
+               <input type="text" name="fullname" id="full-name" value="<%= user.fullName %>" maxlength="13" minlength="5">
+            </div>
+            <div class="password">
+               <label for="password">Password: </label>
+               <input type="password" name="password" id="password" placeholder="Enter your password to confirm">
+            </div>
+            <input type="submit" value="Edit" id="submit">
+         </form>
+      </div>
+   </div>
+</body>
+</html>

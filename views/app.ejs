@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" href="/imgs/logo.svg">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <link rel="stylesheet" href="/css/style.css">
+   <script src="/js/script.js" defer></script>
+   <title>Parewa - A Best Chat App</title>
+</head>
+
+<body>
+   
+   <% if (message) { %>
+      <div class="session-message-appear <%= message.type %>">
+         <p><%= message.message %></p>
+         <div class="cancel-icon">
+            <i class="fa-solid fa-xmark" onclick="cancelSessionMessage(this)"></i>
+         </div>
+      </div>
+   <% } %>
+   
+   <div class="container">
+
+      <!-- side accounts panel -->
+      <section class="accounts-panel">
+         <div class="hero">
+            <div class="logo">
+               <i class="fa-brands fa-twitter"></i>
+               <span>Parewa</span>
+            </div>
+            <div class="search-bar">
+               <!-- <div class="search"> -->
+                  <form action="/search" method="post" class="search">
+                     <i class="fa-solid fa-search"></i>
+                     <input type="text" id="search" name="search" autocomplete="off">
+                  </form>
+               <!-- </div> -->
+            </div>
+            <div class="cards">
+
+            <!-- first card -->
+               <% user.Dms.forEach(dm => { %>
+               <div class="card">
+                  <div class="infos">
+                     <img src="<%= dm.profilePic %>" alt="/imgs/our-user.jpg">
+                     <div class="arx">
+                        <a href="/m/<%= dm._id %>"><div class="name"><%= dm.fullName %></div></a>
+                        <div class="message">Hello . Jun 34</div>
+                     </div>
+                  </div>
+                  <div class="setting">
+                     <i class="fa-solid fa-gear" onclick="displaySettings(this)"></i>
+                     <div class="settings">
+                        <a href="/s/block/<%= dm._id %>"><div class="block"><i class="fa-solid fa-ban"></i><span>Block</span></div></a>
+                        <a href="/s/close/<%= dm._id %>"><div class="close-dm"><i class="fa-solid fa-down-left-and-up-right-to-center"></i><span>Close DM</span></div></a>
+                        <a href="/s/report/<%= dm._id %>"><div class="report"><i class="fa-solid fa-circle-exclamation"></i><span>Report</span></div></a>
+                        <a href="/account/<%= dm._id %>"><div class="view"><i class="fa-solid fa-eye"></i><span>View Account</span></div></a>
+                     </div>
+                  </div>
+               </div>
+               <% }) %>
+            <div class="own-account">
+               <div class="card own-card">
+                  <div class="infos">
+                     <img src="<%= user.profilePic %>">
+                     <div class="arx">
+                        <div class="name"><%= user.fullName %></div>
+                        <div class="username"><%= user.username %></div>
+                     </div>
+                  </div>
+                  <div class="mySetting">
+                     <i class="fa-solid fa-gear" onclick="displayMySettings()"></i>
+                     <div class="mySettings">
+                        <a target="_blank" href="/account/me"><div class="myAccount"><div><i class="fa-solid fa-user"></i>My Account</div></div></a>
+                        <a target="_blank" href="/data-privacy"><div class="data-privacy"><div><i class="fa-solid fa-user-lock"></i>Data & Privacy</div></div></a>
+                        <a href="/logout"><div class="logout"><div><i class="fa-solid fa-right-from-bracket"></i>Logout</div></div></a>
+                     </div>
+                     <div class="my-cancel-div" onclick="removeMySettings()"></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- main messaging panel -->
+      <section class="messaging-panel">
+         <h4 style="text-align: center; color: white; margin: 1rem;">Open a DM to view something!</h4>
+      </section>
+
+      <!-- side info panel -->
+      <!-- <section class="info">
+         <div class="info-hero">
+            <div class="profile-pic">
+               <img src="/imgs/our-user.jpg">
+               <div class="status-symbol"></div>
+            </div>
+            <div id="info-name">Samip Tiwari</div>
+            <div id="info-username">samip069</div>
+            <div id="dot">.</div>
+            <div id="joined-date">Since 25 May 2024</div>
+         </div>
+      </section> -->
+   </div>
+   <div class="cancel-div" onclick="removeSettings()"></div>
+</body>
+
+</html>

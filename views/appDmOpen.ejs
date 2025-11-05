@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" href="/imgs/logo.svg">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <link rel="stylesheet" href="/css/style.css">
+   <script src="/js/script.js" defer></script>
+   <title>Parewa - A Best Chat App</title>
+</head>
+
+<body>
+
+   <% if (message) { %>
+      <div class="session-message-appear <%= message.type %>">
+         <p><%= message.message %></p>
+         <div class="cancel-icon">
+            <i class="fa-solid fa-xmark" onclick="cancelSessionMessage(this)"></i>
+         </div>
+      </div>
+   <% } %>
+   
+   <div class="container">
+
+      <!-- side accounts panel -->
+      <section class="accounts-panel">
+         <div class="hero">
+            <div class="logo">
+               <i class="fa-brands fa-twitter"></i>
+               <span>Parewa</span>
+            </div>
+            <div class="search-bar">
+               <!-- <div class="search"> -->
+                  <form action="/search" method="post" class="search">
+                     <i class="fa-solid fa-search"></i>
+                     <input type="text" id="search" name="search" autocomplete="off">
+                  </form>
+               <!-- </div> -->
+            </div>
+            <div class="cards">
+
+            <!-- first card -->
+            <% thisUser.Dms.forEach(dm => { %>
+            <div class="card">
+               <div class="infos">
+                  <img src="<%= dm.profilePic %>" alt="/imgs/our-user.jpg">
+                  <div class="arx">
+                     <a href="/m/<%= dm._id %>"><div class="name"><%= dm.fullName %></div></a>
+                     <div class="message">Hello . Jun 34</div>
+                  </div>
+               </div>
+               <div class="setting">
+                  <i class="fa-solid fa-gear" onclick="displaySettings(this)"></i>
+                  <div class="settings">
+                     <a href="/s/block/<%= dm._id %>"><div class="block"><i class="fa-solid fa-ban"></i><span>Block</span></div></a>
+                     <a href="/s/close/<%= dm._id %>"><div class="close-dm"><i class="fa-solid fa-down-left-and-up-right-to-center"></i><span>Close DM</span></div></a>
+                     <a href="/s/report/<%= dm._id %>"><div class="report"><i class="fa-solid fa-circle-exclamation"></i><span>Report</span></div></a>
+                     <a href="/account/<%= dm._id %>"><div class="view"><i class="fa-solid fa-eye"></i><span>View Account</span></div></a>
+                  </div>
+               </div>
+            </div>
+            <% }) %>
+            </div>
+            <div class="own-account">
+               <div class="card">
+                  <div class="infos">
+                     <img src="<%= thisUser.profilePic %>" alt="/img/our-user.jpg">
+                     <div class="arx">
+                        <div class="name"><%= thisUser.fullName %></div>
+                        <div class="username"><%= thisUser.username %></div>
+                     </div>
+                  </div>
+                  <div class="mySetting">
+                     <i class="fa-solid fa-gear" onclick="displayMySettings()"></i>
+                     <div class="mySettings">
+                        <a href="/account/me"><div class="myAccount"><div><i class="fa-solid fa-user"></i>My Account</div></div></a>
+                        <a href="/data-privacy"><div class="data-privacy"><div><i class="fa-solid fa-user-lock"></i>Data & Privacy</div></div></a>
+                        <a href="/logout"><div class="logout"><div><i class="fa-solid fa-right-from-bracket"></i>Logout</div></div></a>
+                     </div>
+                     <div class="my-cancel-div" onclick="removeMySettings()"></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- main messaging panel -->
+      <section class="messaging-panel">
+         <div class="mp-account">
+            <div class="mp-logo">
+               <img src="<%= user.profilePic %>" alt="/imgs/our-user.jpg" style="aspect-ratio: 1/1;">
+               <div class="mp-status-symbol online"></div>
+            </div>
+            <div class="mp-logo-infos">
+               <div class="mp-name"><%= user.fullName %></div>
+               <div class="mp-username"><%= user.username %></div>
+            </div>
+         </div>
+         <div class="mp-main">
+            <div class="message-card">
+               <div class="mc-info">
+                  <img src="/imgs/our-user.jpg">
+                  <div class="mc-name">Samip Tiwari</div>
+                  <div class="mc-date">25 May 2025 at 16:32</div>
+               </div>
+               <div class="mc-message">
+                  <p>Hello, How are you?</p>
+                  <p>Come lets play Minecraft</p>
+               </div>
+            </div>
+            <div class="message-card">
+               <div class="mc-info">
+                  <img src="/imgs/our-user.jpg">
+                  <div class="mc-name">Ram Shyam</div>
+                  <div class="mc-date">25 May 2025 at 16:42</div>
+               </div>
+               <div class="mc-message">
+                  <p>Busy rn</p>
+                  <p>I will come tomorrow</p>
+               </div>
+            </div>
+         </div>
+         <div class="mp-writing">
+            <div class="mp-input">
+               <input type="text" name="" id="messagingInput" placeholder="Message Samip Tiwari" autocomplete="off">
+               <div class="emoji"><i class="fa-solid fa-face-smile"></i></div>
+               <div class="send"><i class="fa-solid fa-paper-plane" onclick="sendMessage()"></i></div>
+            </div>
+         </div>
+      </section>
+
+      <!-- side info panel -->
+      <section class="info">
+         <div class="info-hero">
+            <div class="profile-pic">
+               <img src="<%= user.profilePic %>">
+               <div class="status-symbol online"></div>
+            </div>
+            <div id="info-name"><%= user.fullName %></div>
+            <div id="info-username"><%= user.username %></div>
+            <div id="dot">.</div>
+            <div id="joined-date">Since <%= user.createdAt.getDate() %> <%= user.createdAt.toLocaleString('default', {month : 'long'}) %> <%= user.createdAt.getFullYear() %></div>
+         </div>
+      </section>
+   </div>
+   <div class="cancel-div" onclick="removeSettings()"></div>
+</body>
+
+</html>

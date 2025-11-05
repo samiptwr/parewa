@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" href="/imgs/logo.svg">
+   <link rel="stylesheet" href="/css/login.css">
+   <script src="/js/script.js" defer></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <title>Parewa - Your Account</title>
+</head>
+<body>
+   <div class="header">
+      <div class="logo">
+         <img src="/imgs/logo.svg">
+         <p>Parewa</p>
+      </div>
+   </div>
+
+   <% if (message) { %>
+      <div class="session-message-appear <%= message.type %>">
+         <p><%= message.message %></p>
+         <div class="cancel-icon">
+            <i class="fa-solid fa-xmark" onclick="cancelSessionMessage(this)"></i>
+         </div>
+      </div>
+   <% } %>
+
+   <div class="container">
+      <div class="login-box">
+         <h2>Your Account</h2>
+         <div class="your-account">
+            <div class="profile-pic">
+               <label for="profile-pic">Profile Picture</label>
+               <img src="<%= user.profilePic %>" id="profile-pic">
+            </div>
+            <div class="full-name">
+               <label for="fullname">Full Name: </label>
+               <p id="fullname"><%= user.fullName %></p>
+            </div>
+            <div class="username">
+               <label for="username">Username: </label>
+               <p id="username"><%= user.username %></p>
+            </div>
+            <div class="email">
+               <label for="email">Email: </label>
+               <p id="email"><%= user.email %></p>
+            </div>
+            <a href="/edit/changepass" id="change-pass">Change Password</a>
+            <a href="/edit" id="edit">Edit</a>
+         </div>
+      </div>
+   </div>
+</body>
+</html>

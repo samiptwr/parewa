@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: sans-serif;
+}
+
+body {
+   background-color: #000000;
+}
+
+.logo img {
+   width: 2.2rem;
+}
+
+.logo p{
+   font-family: 'Satisfy';
+   color: white;
+   font-size: 2rem;
+}
+
+.logo {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin: 1rem;
+}
+
+.container {
+   display: flex;
+   justify-content: center;
+}
+
+.login-box {
+   color: #ffffff;
+   background-color: #1a1a1e;
+   border-radius: 15px;
+   padding: 2rem;
+   margin: 1rem 0;
+   height: fit-content;
+   width: 20rem;
+}
+
+form {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap: 10px;
+   width: 100%;
+}
+
+form div {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: start;
+   gap: 5px;
+   width: 100%;
+}
+
+form input {
+   width: 100%;
+   font-size: medium;
+   border: 0;
+   outline: 0;
+   padding: 2px 5px;
+   border-radius: 5px;
+}
+
+#submit {
+   width: 50%;
+   margin-top: 2rem;
+   background-color: rgb(53, 53, 255);
+   color: white;
+   padding: 5px 10px;
+   cursor: pointer;
+}
+
+h2 {
+   margin-bottom: 1rem;
+}
+
+.your-account div p {
+   color: #919191;
+}
+
+.your-account {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   gap: 10px;
+   width: 100%;
+}
+
+.your-account div {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: start;
+   gap: 5px;
+   width: 100%;
+}
+
+#profile-pic {
+   width: 40%;
+   border-radius: 50%;
+   aspect-ratio: 1/1;
+}
+
+#change-pass {
+   text-decoration: none;
+   color: #ffffff;
+   background-color: #ff0000;
+   width: fit-content;
+   padding: 5px 10px;
+   border-radius: 5px;
+}
+
+#edit {
+   text-decoration: none;
+   color: #ffffff;
+   background-color: rgb(53, 53, 225);
+   padding: 5px 10px;
+   border-radius: 5px;
+   text-align: center;
+   margin: 10px 0;
+}
+
+#profile-picture {
+   display: none;
+}
+
+.edit-pic-container {
+   position: relative;
+}
+
+.edit-icon {
+   position: absolute;
+   top: 30%;
+   left: 15%;
+   background-color: rgba(0, 0, 0, 0.6);
+   color: white;
+   padding: 8px;
+   border-radius: 50%;
+   cursor: pointer;
+   display: none;
+}
+
+.edit-pic-container:hover .edit-icon {
+   display: block;
+}
+
+form a {
+   color: white;
+}
+
+
+.session-message-appear {
+   position:absolute;
+   bottom: 0;
+   right: 0;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 1rem;
+   padding: 0.7rem 1rem;
+   margin: 1rem;
+   border-radius: 10px;
+}
+
+.session-message-appear.danger {
+   background-color: red;
+   color: white;
+}
+
+.session-message-appear.normal {
+   background-color: #1a1a1e;
+   color: white;
+}
+
+.session-message-appear.success {
+   background-color: lime;
+   color: rgb(70, 69, 69);
+}
+
+.session-message-appear p{
+   font-size: 1.2rem;
+}
+
+.session-message-appear i:hover {
+   cursor: pointer;
+}
